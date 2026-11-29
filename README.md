@@ -73,9 +73,9 @@ npm run preview
 
 ## 레이아웃 구조
 
-목록과 상세 페이지는 RootLayout과 HeaderWithSearch를 조합합니다.
-- RootLayout: 전체 화면의 배경과 최소 높이를 설정합니다.
-- HeaderWithSearch: 검색창과 카테고리 메뉴를 제공합니다. activeCategoryCode에 해당 카테고리의 코드를 전달합니다.
+목록과 상세 페이지는 RootLayout 안에 HeaderWithSearch와 본문을 배치합니다.
+- RootLayout: 전체 화면의 배경색과 최소 높이를 설정합니다.
+- HeaderWithSearch: 검색창과 카테고리 메뉴를 표시합니다. activeCategoryCode에 해당 카테고리의 코드를 전달합니다.
 
 주황 배경색은 목록과 상세 페이지가 공유하는 컴포넌트입니다.
 
