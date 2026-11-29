@@ -168,8 +168,6 @@ flowchart TB
 
 ## 커밋 메시지 컨벤션
 
-커밋 메시지는 아래 형식을 사용합니다.
-
 ```text
 type: subject
 ```
