@@ -84,16 +84,28 @@ npm run preview
 ServiceListTitle, SearchFilter, 카테고리별 목록 컴포넌트를 배치합니다.
 
 ```mermaid
-flowchart LR
-    Root["RootLayout"] --> Header["검색창 · 카테고리 메뉴<br/>HeaderWithSearch"]
-    Root --> Main["목록 페이지 본문 영역"]
-    Main --> Title["지역, 카테고리명, 검색 결과 제목<br/>ServiceListTitle"]
-    Main --> Body["검색 필터와 목록을 배치하는 영역"]
-    Body --> Filter["지역, 카테고리별 검색 조건<br/>SearchFilter"]
-    Body --> Items["카테고리별 목록 영역"]
+flowchart TB
+    subgraph Root["RootLayout"]
+        direction TB
+        Header["검색창, 카테고리 메뉴<br/>HeaderWithSearch"]
+        subgraph Main["본문 영역"]
+            direction TB
+            Title["지역, 카테고리명, 검색 결과 제목<br/>ServiceListTitle"]
+            subgraph Body["목록 영역"]
+                direction LR
+                Filter["지역, 카테고리별 검색 조건<br/>SearchFilter"]
+                Items["카테고리별 목록"]
+                Filter ~~~ Items
+            end
+            Title ~~~ Body
+        end
+        Header ~~~ Main
+    end
 
     classDef shared fill:#fff0e6,stroke:#f97316,color:#222
     class Root,Header shared
+    style Main fill:#fff,stroke:#d1d5db,color:#222
+    style Body fill:#f9fafb,stroke:#d1d5db,color:#222
 ```
 
 | 영역 | 사용하는 컴포넌트 |
