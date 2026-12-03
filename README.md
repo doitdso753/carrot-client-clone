@@ -134,17 +134,24 @@ flowchart TB
 경로 파라미터로 대상을 식별하고, 카테고리별 상세 컴포넌트에 데이터를 전달합니다.
 
 ```mermaid
-flowchart LR
-    Root["RootLayout"] --> Header["검색창, 카테고리 메뉴<br/>HeaderWithSearch"]
-    Root --> Main["카테고리별 상세 본문 영역"]
+flowchart TB
+    subgraph Root["RootLayout"]
+        direction TB
+        Header["검색창, 카테고리 메뉴<br/>HeaderWithSearch"]
+        subgraph Main["본문 영역"]
+            Content["카테고리별 상세"]
+        end
+        Header ~~~ Main
+    end
 
     classDef shared fill:#fff0e6,stroke:#f97316,color:#222
     class Root,Header shared
+    style Main fill:#fff,stroke:#d1d5db,color:#222
 ```
 
 | 영역 | 사용 컴포넌트                                                                           |
 | --- |-----------------------------------------------------------------------------------|
-| 카테고리별 상세 본문 | `BuySellDetail`, `CarDetail`, `CommunityDetail`, `GroupDetail`, `LocalProfileDetail` |
+| 카테고리별 상세 | `BuySellDetail`, `CarDetail`, `CommunityDetail`, `GroupDetail`, `LocalProfileDetail` |
 | 모임 게시판 | `GroupBoardContent`, `GroupBoardDetail`                                           |
 
 ## 목록 페이지 데이터 흐름
