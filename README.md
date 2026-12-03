@@ -118,15 +118,27 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    Root["RootLayout"]
-    Root --> Map["업체 탐색용 배경 지도<br/>KakaoMap"]
-    Root --> Panel["지도 위에 표시하는 업체 목록 패널"]
-    Panel --> Header["검색창, 카테고리 메뉴<br/>HeaderWithSearch"]
-    Panel --> Content["제목, 검색 필터, 업체 목록<br/>LocalProfileContent"]
-    Root --> Controls["지도 조작 영역<br/>현재 지도 범위 재검색, 지도 메뉴"]
+    subgraph Root["RootLayout"]
+        direction LR
+        subgraph Panel["목록 영역"]
+            direction TB
+            Header["검색창, 카테고리 메뉴<br/>HeaderWithSearch"]
+            Content["제목, 검색 필터, 업체 목록<br/>LocalProfileContent"]
+            Header ~~~ Content
+        end
+        subgraph MapArea["지도 영역"]
+            direction TB
+            Map["지도 영역<br/>KakaoMap"]
+            Controls["지도 조작 영역<br/>현재 지도 범위 재검색, 지도 메뉴"]
+            Map ~~~ Controls
+        end
+        Panel ~~~ MapArea
+    end
 
     classDef shared fill:#fff0e6,stroke:#f97316,color:#222
     class Root,Header shared
+    style Panel fill:#fff,stroke:#d1d5db,color:#222
+    style MapArea fill:#f9fafb,stroke:#d1d5db,color:#222
 ```
 
 ### 상세 페이지
