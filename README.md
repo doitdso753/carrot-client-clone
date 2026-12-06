@@ -77,8 +77,6 @@ npm run preview
 - RootLayout: 전체 화면의 배경색과 최소 높이를 설정합니다.
 - HeaderWithSearch: 검색창과 카테고리 메뉴를 표시합니다.
 
-주황 배경색은 목록과 상세 페이지가 공유하는 컴포넌트입니다.
-
 ### 목록 페이지
 
 ServiceListTitle, SearchFilter, 카테고리별 목록 컴포넌트를 배치합니다.
