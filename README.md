@@ -35,6 +35,20 @@
 npm install
 ```
 
+### 환경 변수 설정
+
+프로젝트 루트의 `.env.example`을 복사해 `.env.local`을 만듭니다. 이미 `.env.local`이 있다면 필요한 값만 수정합니다.
+환경 변수를 변경한 뒤에는 개발 서버를 다시 실행합니다.
+
+```bash
+cp -n .env.example .env.local
+```
+
+| 변수 | 설정할 값 | 사용 위치 |
+| --- | --- | --- |
+| `APP_URL` | 앱으로 이동하거나 앱을 안내하는 URL | '당근 앱에서 보기' 버튼 등 앱 연결 링크 |
+| `KAKAO_MAP_APP_KEY` | 카카오맵 JavaScript SDK용 앱 키 | 지도 표시 및 주소 검색 |
+
 ### 개발 서버 실행
 
 ```bash
