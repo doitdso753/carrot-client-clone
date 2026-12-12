@@ -77,21 +77,22 @@ npm run preview
 
 ## 디렉토리 구성
 
-| 디렉토리 경로 | 내용 |
-| --- | --- |
-| `src/pages/{카테고리명}/` | URL에 연결되는 페이지와 화면 구성 |
-| `src/components/{카테고리명}/` | 해당 카테고리에서 사용하는 UI 컴포넌트 |
-| `src/components/ui/` | 검색 필터, 팝업, 이미지 슬라이더, 댓글 등 공통 UI 컴포넌트 |
-| `src/layouts/` | 전체 화면을 감싸는 `RootLayout`, 헤더와 카테고리 메뉴 |
-| `src/routes/` | URL 경로와 페이지 컴포넌트를 연결하는 라우터 |
-| `src/hooks/` | 지역 조회, 검색 필터 상태 관리, 목록 필터링, 무한 스크롤, 팝업 제어를 위한 커스텀 훅 |
-| `src/types/` | 공통 타입, 카테고리별 데이터 타입, 필터 설정과 샘플 데이터 |
-| `src/provider/` | 선택한 지역을 여러 페이지에서 공유하는 Context와 Provider |
-| `src/reducers/` | 액션별 상태 변경 로직 |
-| `src/lib/` | 유틸리티와 카카오맵 SDK 로딩 코드 |
-| `src/assets/` | 아이콘, 이미지, CSS |
+- 앱 진입점: `src/app.tsx`
+- 폴더별 작업 규칙: 각 `AGENTS.md`에서 확인
 
-`{카테고리명}`은 `buy-sell`, `cars`, `community`, `group`, `local-profile` 등의 폴더명입니다. 앱 진입점은 `src/app.tsx`이며, 폴더별 작업 규칙은 각 `AGENTS.md`에서 확인합니다.
+| 디렉토리 경로 | 내용                                  |
+| --- |-------------------------------------|
+| `src/pages/{카테고리명}/` | URL에 연결되는 페이지와 화면 구성                |
+| `src/components/{카테고리명}/` | 해당 카테고리에서 사용하는 UI 컴포넌트              |
+| `src/components/ui/` | 	여러 페이지에서 재사용하는 공통 UI 컴포넌트          |
+| `src/layouts/` | 페이지를 감싸는 레이아웃과 헤더                   |
+| `src/routes/` | URL 경로와 페이지 컴포넌트를 연결하는 라우터          |
+| `src/hooks/` | 상태 관리와 사용자 동작 처리 커스텀 훅              |
+| `src/types/` | 데이터 타입, 필터 설정, 샘플 데이터               |
+| `src/provider/` | 	페이지 간 공유 상태 제공하는 Context와 Provider |
+| `src/reducers/` | 액션별 상태 변경 처리                        |
+| `src/lib/` | 공통 유틸리티와 외부 SDK 로딩                  |
+| `src/assets/` | 아이콘, 이미지, 스타일 파일                    |
 
 ## 레이아웃 구조
 
