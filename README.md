@@ -52,16 +52,10 @@ cp -n .env.example .env.local
 ### 개발 서버 실행
 
 ```bash
-npm start
+npm run dev
 ```
 
 개발 서버가 실행되면 브라우저에서 `http://localhost:5173`으로 접속합니다.
-
-### 개발 서버 실행
-
-```bash
-npm run dev
-```
 
 ### 프로덕션 빌드
 
