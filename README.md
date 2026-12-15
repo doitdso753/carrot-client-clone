@@ -4,6 +4,9 @@
 
 당근마켓의 주요 화면과 공통 레이아웃을 구현하는 것을 목표로 합니다.
 
+
+![당근마켓 웹 사이트 주요 화면](public/carrot-client-demo.gif)
+
 ## 기술 스택
 
 ### Frontend
