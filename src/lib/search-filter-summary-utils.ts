@@ -7,7 +7,7 @@ import {
   type SelectedFilterBySectionKey,
   type SelectedSearchFilterItem,
 } from '@/types/search-filter';
-import { formatThousandsBySuffix } from '@/lib/utils.ts';
+import { formatRangeLabel, getSelectedRange } from './range-utils.ts';
 
 type SearchFilterSelectionState = {
   selectedCodesByKey: Partial<Record<SearchFilterSectionKey, string[]>>;
@@ -88,32 +88,12 @@ function getSelectedItemsBySection(
   }
 
   if (section.type === 'range' && selectedCodes.length >= 2) {
-    const minimumValue = Number(selectedCodes[0]);
-    const maximumValue = Number(selectedCodes[1]);
-    const controlMinimum = section.range.minimum - section.range.step;
-    const controlMaximum = section.range.maximum + section.range.step;
-    const formattedMinimumValue = formatThousandsBySuffix(
-      minimumValue,
-      section.range.suffix,
-    );
-    const formattedMaximumValue = formatThousandsBySuffix(
-      maximumValue,
-      section.range.suffix,
-    );
-    let label: string;
-
-    if (minimumValue === controlMinimum) {
-      label = `${formattedMaximumValue}${section.range.suffix} 이하`;
-    } else if (maximumValue === controlMaximum) {
-      label = `${formattedMinimumValue}${section.range.suffix} 이상`;
-    } else {
-      label = `${formattedMinimumValue}${section.range.suffix} ~ ${formattedMaximumValue}${section.range.suffix}`;
-    }
+    const { minimum, maximum } = getSelectedRange(selectedCodes, section.range);
 
     return [
       {
         code: selectedCodes.join(':'),
-        label,
+        label: formatRangeLabel(minimum, maximum, section.range),
         sectionKey: section.key,
       },
     ];

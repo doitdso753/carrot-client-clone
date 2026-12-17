@@ -1,4 +1,5 @@
 import type { SearchFilterRange } from '@/types/search-filter';
+import { formatThousandsBySuffix } from './utils.ts';
 
 type SelectedRange = {
   maximum: number;
@@ -26,6 +27,24 @@ export function isEntireRange(
     minimum === range.minimum - range.step &&
     maximum === range.maximum + range.step
   );
+}
+
+// Range Slider 라벨 포맷팅
+export function formatRangeLabel(
+  minimum: number,
+  maximum: number,
+  range: SearchFilterRange,
+): string {
+  if (isEntireRange(minimum, maximum, range)) return '전체';
+
+  const { suffix, step } = range;
+  const minimumText = `${formatThousandsBySuffix(minimum, suffix)}${suffix}`;
+  const maximumText = `${formatThousandsBySuffix(maximum, suffix)}${suffix}`;
+
+  if (minimum === range.minimum - step) return `${maximumText} 이하`;
+  if (maximum === range.maximum + step) return `${minimumText} 이상`;
+
+  return `${minimumText} ~ ${maximumText}`;
 }
 
 // 범위값의 선택 코드 배열 변환

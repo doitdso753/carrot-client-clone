@@ -1,5 +1,5 @@
-import { useCallback, useMemo } from 'react';
-import { formatThousandsBySuffix } from '@/lib/utils.ts';
+import { useCallback } from 'react';
+import { formatRangeLabel } from '@/lib/range-utils.ts';
 
 type UseRangeSliderOptions = {
   maximum: number;
@@ -36,26 +36,12 @@ export default function useRangeSlider({
   const minimumPosition = ((minimumValue - controlMinimum) / rangeSize) * 100;
   const maximumPosition = ((maximumValue - controlMinimum) / rangeSize) * 100;
 
-  const rangeLabel = useMemo((): string => {
-    const formattedMinimumValue = formatThousandsBySuffix(minimumValue, suffix);
-    const formattedMaximumValue = formatThousandsBySuffix(maximumValue, suffix);
-    const isEntireRange =
-      minimumValue === controlMinimum && maximumValue === controlMaximum;
-
-    if (isEntireRange) {
-      return '전체';
-    }
-
-    if (minimumValue === controlMinimum) {
-      return `${formattedMaximumValue}${suffix} 이하`;
-    }
-
-    if (maximumValue === controlMaximum) {
-      return `${formattedMinimumValue}${suffix} 이상`;
-    }
-
-    return `${formattedMinimumValue}${suffix} ~ ${formattedMaximumValue}${suffix}`;
-  }, [controlMaximum, controlMinimum, maximumValue, minimumValue, suffix]);
+  const rangeLabel = formatRangeLabel(minimumValue, maximumValue, {
+    minimum,
+    maximum,
+    step,
+    suffix,
+  });
 
   const handleMinimumChange = useCallback(
     (value: number): void => {
