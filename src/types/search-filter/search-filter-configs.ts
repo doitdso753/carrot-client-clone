@@ -92,6 +92,9 @@ export type SearchFilterRange = {
   suffix: string;
 };
 
+// 차량 필터에서 사용하는 세 가지 범위 설정을 모두 필수로 지정
+export type CarRanges = Record<'price' | 'year' | 'mileage', SearchFilterRange>;
+
 export type BottomSheetApplyMode = 'confirm' | 'instant';
 
 type SearchFilterSectionBase = {
@@ -170,6 +173,13 @@ export type SearchFilterConfig = {
   viewType: SearchFilterViewType;
 };
 
+// 슬라이더 양 끝의 제한 없음 조건도 동일한 범위 설정을 사용
+export const CAR_RANGES = {
+  price: { maximum: 10000, minimum: 100, step: 100, suffix: '만원' },
+  year: { maximum: CURRENT_YEAR, minimum: 1994, step: 1, suffix: '년' },
+  mileage: { maximum: 20, minimum: 2, step: 2, suffix: '만km' },
+} satisfies CarRanges;
+
 export const SEARCH_FILTER_CONFIGS: Record<
   SearchFilterVariant,
   SearchFilterConfig
@@ -242,19 +252,19 @@ export const SEARCH_FILTER_CONFIGS: Record<
       {
         key: 'price',
         label: '가격',
-        range: { maximum: 10000, minimum: 100, step: 100, suffix: '만원' },
+        range: CAR_RANGES.price,
         type: 'range',
       },
       {
         key: 'year',
         label: '연식',
-        range: { maximum: CURRENT_YEAR, minimum: 1994, step: 1, suffix: '년' },
+        range: CAR_RANGES.year,
         type: 'range',
       },
       {
         key: 'mileage',
         label: '주행거리',
-        range: { maximum: 20, minimum: 2, step: 2, suffix: '만km' },
+        range: CAR_RANGES.mileage,
         type: 'range',
       },
       {
