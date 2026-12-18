@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { FilterIcon } from '@/assets/icons';
 import CommonPopup from '@/components/ui/common-popup.tsx';
@@ -27,6 +27,7 @@ type SearchFilterProps = {
 };
 
 type SearchFilterViewProps = {
+  resetCount: number;
   model: SearchFilterViewModel;
   selectedServiceItems: SelectedSearchFilterItem[];
   onReset: () => void;
@@ -38,10 +39,10 @@ const SEARCH_FILTER_VIEW_RENDERERS: Record<
   SearchFilterViewType,
   SearchFilterViewRenderer
 > = {
-  aside: ({ model, onReset }) => (
+  aside: ({ model, onReset, resetCount }) => (
     <aside className="filter-aside search-filter-aside">
       <SearchFilterHeader onReset={onReset} />
-      <SearchFilterFields model={model} variant="aside" />
+      <SearchFilterFields key={resetCount} model={model} variant="aside" />
     </aside>
   ),
   toolbar: ({ model, selectedServiceItems, onReset }) => (
@@ -65,6 +66,8 @@ export default function SearchFilter({
   onFilterStateChange,
 }: SearchFilterProps): ReactNode {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [resetCount, setResetCount] = useState(0);
+  const hasPendingSearchReset = useRef(false);
   const {
     asideModel,
     bottomSheetModel,
@@ -97,19 +100,32 @@ export default function SearchFilter({
 
   // 적용 필터와 URL 검색 조건 초기화
   const handleReset = (): void => {
+    // 적용 전 슬라이더의 임시 값 초기화
+    setResetCount((count) => count + 1);
     onReset();
     resetSearchParams();
   };
 
-  // Bottom sheet 임시 필터와 URL 검색 조건 초기화
+  // 모바일은 적용을 누르기 전까지 기존 검색 결과를 유지
   const handleBottomSheetReset = (): void => {
     filterPopup.footer?.onReset();
-    resetSearchParams();
+    hasPendingSearchReset.current = true;
+  };
+
+  const handleBottomSheetApply = (): void => {
+    if (hasPendingSearchReset.current) resetSearchParams();
+    filterPopup.footer?.onApply();
+  };
+
+  const handlePopupToggle = (): void => {
+    hasPendingSearchReset.current = false;
+    filterPopup.onToggle();
   };
 
   // 화면 유형별 필터 UI 생성
   const filterView = SEARCH_FILTER_VIEW_RENDERERS[config.viewType]({
     model: asideModel,
+    resetCount,
     selectedServiceItems,
     onReset: handleReset,
   });
@@ -117,7 +133,7 @@ export default function SearchFilter({
   const bottomSheetFooter = filterPopup.footer ? (
     <SearchFilterFooter
       hasSelectedFilter={filterPopup.footer.hasSelectedFilter}
-      onApply={filterPopup.footer.onApply}
+      onApply={handleBottomSheetApply}
       onReset={handleBottomSheetReset}
     />
   ) : undefined;
@@ -140,7 +156,7 @@ export default function SearchFilter({
           aria-expanded={filterPopup.isOpen}
           className="search-filter-open-button"
           type="button"
-          onClick={filterPopup.onToggle}
+          onClick={handlePopupToggle}
         >
           <FilterIcon />
           필터 {selectedServiceItems.length > 0 && selectedServiceItems.length}
