@@ -117,6 +117,9 @@ export type LocalProfileStoreInfo = {
 };
 
 export type LocalProfileItem = {
+  categoryCode: LocalProfileCategoryCode;
+  hasInstantBooking?: boolean;
+  hasInstantPayment?: boolean;
   id: number;
   name: string;
   category: string;
