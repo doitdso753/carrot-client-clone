@@ -57,7 +57,7 @@ type CarListItemBase = {
   viewCount: number;
   description: string;
   thumbnailImageUrl: string;
-  imageUrls: string[];
+  imageUrls: [string, ...string[]];
   detailOptions: CarDetailOption[];
   vehicleInfo: CarVehicleInfo;
   insuranceInfo: CarInsuranceInfo;
