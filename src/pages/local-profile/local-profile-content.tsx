@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import LocalProfileBoardList from '@/components/local-profile/local-profile-board-list.tsx';
 import SearchFilter from '@/components/ui/search-filter/search-filter.tsx';
 import ServiceListTitle from '@/components/ui/service-list-title.tsx';
+import { matchesLocalProfile } from '@/filters';
+import { INITIAL_SEARCH_FILTER_STATE } from '@/types/search-filter';
 import useListFilter from '@/hooks/search-filter/use-list-filter.ts';
 import type { LocalProfileItem } from '@/types/local-profile';
 
@@ -12,6 +14,9 @@ type LocalProfileContentProps = {
 export default function LocalProfileContent({
   items,
 }: LocalProfileContentProps): ReactNode {
+  const [filterState, handleFilterStateChange] = useState(
+    INITIAL_SEARCH_FILTER_STATE,
+  );
   const { filteredItems, region, searchKeyword } = useListFilter({
     getRegionValues: (item) => [item.location, item.regionText],
     getSearchValues: (item) => [
@@ -21,6 +26,7 @@ export default function LocalProfileContent({
       item.location,
       item.regionText,
     ],
+    matchesFilter: (item) => matchesLocalProfile(item, filterState),
     items,
   });
 
@@ -32,7 +38,11 @@ export default function LocalProfileContent({
           : `${region} 동네업체`}
       </ServiceListTitle>
       <div className="service-list-layout">
-        <SearchFilter region={region} variant="localProfile" />
+        <SearchFilter
+          onFilterStateChange={handleFilterStateChange}
+          region={region}
+          variant="localProfile"
+        />
         <LocalProfileBoardList items={filteredItems} region={region} />
       </div>
     </main>
