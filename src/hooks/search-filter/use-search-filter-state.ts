@@ -80,12 +80,8 @@ export default function useSearchFilterState(
   }, [dispatch]);
 
   const applyPriceRange = useCallback((): void => {
-    if (!filterState.minimumPrice && !filterState.maximumPrice) {
-      return;
-    }
-
     dispatch({ type: 'applyPriceRange' });
-  }, [dispatch, filterState.maximumPrice, filterState.minimumPrice]);
+  }, [dispatch]);
 
   const removePriceRange = useCallback((): void => {
     dispatch({ type: 'removePriceRange' });
