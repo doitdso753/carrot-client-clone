@@ -28,7 +28,11 @@ export default function useMapBoundsFilter<TItem extends MapBoundsItem>(
   items: TItem[],
 ): UseMapBoundsFilterReturn<TItem> {
   const [bounds, setBounds] = useState<MapBounds | null>(null);
-  const [filteredItems, setFilteredItems] = useState<TItem[]>([]);
+  // 지도 경계를 받기 전에도 목록의 지역, 검색어 필터는 사용 가능
+  const [appliedBounds, setAppliedBounds] = useState<MapBounds | null>(null);
+  const filteredItems = appliedBounds
+    ? items.filter((item) => isItemWithinBounds(item, appliedBounds))
+    : items;
 
   const updateBounds = useCallback(
     ({ bounds: nextBounds, source }: MapBoundsChangeEvent): void => {
@@ -37,12 +41,10 @@ export default function useMapBoundsFilter<TItem extends MapBoundsItem>(
 
       if (source === 'initial') {
         // 현재 region으로 생성된 최초 지도 범위의 목록만 노출
-        setFilteredItems(
-          items.filter((item) => isItemWithinBounds(item, nextBounds)),
-        );
+        setAppliedBounds(nextBounds);
       }
     },
-    [items],
+    [],
   );
 
   const filterByBounds = (): void => {
@@ -51,7 +53,7 @@ export default function useMapBoundsFilter<TItem extends MapBoundsItem>(
     }
 
     // 사용자 검색 요청 시점의 경계를 기준으로 목록 갱신
-    setFilteredItems(items.filter((item) => isItemWithinBounds(item, bounds)));
+    setAppliedBounds(bounds);
   };
 
   return {
