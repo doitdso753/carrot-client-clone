@@ -2,6 +2,20 @@ import type { ReactNode } from 'react';
 
 export type CarListItemStatus = 'reserved' | 'sold';
 
+// 거래 유형별로 허용하는 판매 유형
+type CarSaleTypeByTransaction = {
+  sale: 'general';
+  lease: 'lease' | 'rent';
+};
+
+export type CarTransactionType = keyof CarSaleTypeByTransaction;
+export type CarSaleType = CarSaleTypeByTransaction[CarTransactionType];
+
+type CarTransaction<T extends CarTransactionType> = {
+  transactionType: T;
+  saleType: CarSaleTypeByTransaction[T];
+};
+
 export type CarDetailInfoRow = {
   id?: string;
   label: ReactNode;
@@ -63,16 +77,16 @@ type CarListItemBase = {
   insuranceInfo: CarInsuranceInfo;
 };
 
-type CarSaleListItem = CarListItemBase & {
-  transactionType: 'sale';
-  saleInfo: CarSaleInfo;
-  leaseInfo?: never;
-};
+type CarSaleListItem = CarListItemBase &
+  CarTransaction<'sale'> & {
+    saleInfo: CarSaleInfo;
+    leaseInfo?: never;
+  };
 
-type CarLeaseListItem = CarListItemBase & {
-  transactionType: 'lease';
-  saleInfo?: never;
-  leaseInfo: CarLeaseInfo;
-};
+type CarLeaseListItem = CarListItemBase &
+  CarTransaction<'lease'> & {
+    saleInfo?: never;
+    leaseInfo: CarLeaseInfo;
+  };
 
 export type CarListItem = CarSaleListItem | CarLeaseListItem;
