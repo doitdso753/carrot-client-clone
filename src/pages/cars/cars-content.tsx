@@ -1,11 +1,17 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import CarCardList from '@/components/ui/card-list/car-card-list.tsx';
 import SearchFilter from '@/components/ui/search-filter/search-filter.tsx';
 import ServiceListTitle from '@/components/ui/service-list-title.tsx';
+import { matchesCar } from '@/filters';
+import { INITIAL_SEARCH_FILTER_STATE } from '@/types/search-filter';
 import useListFilter from '@/hooks/search-filter/use-list-filter.ts';
-import { CAR_LIST_ITEMS } from '@/types/cars';
+import { formatCarListItem } from '@/lib/car-formatter.ts';
+import { CAR_LIST } from '@/types/cars';
 
 export default function CarsContent(): ReactNode {
+  const [filterState, handleFilterStateChange] = useState(
+    INITIAL_SEARCH_FILTER_STATE,
+  );
   const { filteredItems, region, searchKeyword } = useListFilter({
     getRegionValues: (item) => [item.location, item.address],
     getSearchValues: (item) => [
@@ -14,7 +20,8 @@ export default function CarsContent(): ReactNode {
       item.location,
       item.address,
     ],
-    items: CAR_LIST_ITEMS,
+    matchesFilter: (item) => matchesCar(item, filterState),
+    items: CAR_LIST,
   });
 
   return (
@@ -25,8 +32,15 @@ export default function CarsContent(): ReactNode {
           : `${region} 중고차`}
       </ServiceListTitle>
       <div className="service-list-layout">
-        <SearchFilter region={region} variant="cars" />
-        <CarCardList items={filteredItems} region={region} />
+        <SearchFilter
+          onFilterStateChange={handleFilterStateChange}
+          region={region}
+          variant="cars"
+        />
+        <CarCardList
+          items={filteredItems.map(formatCarListItem)}
+          region={region}
+        />
       </div>
     </main>
   );

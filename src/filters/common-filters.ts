@@ -1,5 +1,6 @@
 import {
   SEARCH_FILTER_AVAILABLE_ONLY_CODE,
+  type SearchFilterRange,
   type SearchFilterState,
 } from '@/types/search-filter';
 
@@ -24,4 +25,23 @@ export function matchesAvailability(
   if (!isAvailableOnly || !status) return true;
 
   return status === 'selling';
+}
+
+// 주어진 값이 선택한 최솟값과 최댓값을 포함한 범위에 속하는지 확인
+export function matchesRange(
+  value: number,
+  codes: string[] | undefined,
+  range: SearchFilterRange,
+): boolean {
+  if (codes?.length !== 2) return true;
+
+  const [minimum, maximum] = codes.map(Number);
+  // 슬라이더 왼쪽 끝은 하한 없음, 오른쪽 끝은 상한 없음으로 처리
+  const hasNoLowerBound = minimum < range.minimum;
+  const hasNoUpperBound = maximum > range.maximum;
+
+  return (
+    (hasNoLowerBound || value >= minimum) &&
+    (hasNoUpperBound || value <= maximum)
+  );
 }

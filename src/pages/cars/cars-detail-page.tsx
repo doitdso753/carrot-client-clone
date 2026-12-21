@@ -3,18 +3,19 @@ import { Link, useParams } from 'react-router';
 import CarDetail from '@/components/cars/car-detail';
 import HeaderWithSearch from '@/layouts/header-with-search/header-with-search';
 import RootLayout from '@/layouts/root-layout';
-import { CAR_LIST_ITEMS } from '@/types/cars';
+import { formatCarListItem } from '@/lib/car-formatter.ts';
+import { CAR_LIST } from '@/types/cars';
 
 export default function CarsDetailPage(): ReactNode {
   const { itemId } = useParams();
-  const item = CAR_LIST_ITEMS.find(({ id }) => id === Number(itemId));
+  const item = CAR_LIST.find(({ id }) => id === Number(itemId));
 
   return (
     <RootLayout>
       <div className="flex min-h-screen flex-col">
         <HeaderWithSearch />
         {item ? (
-          <CarDetail item={item} />
+          <CarDetail item={formatCarListItem(item)} />
         ) : (
           <main className="detail-page-wrapper flex flex-col items-center gap-6">
             <h1 className="text-2xl font-bold">차량을 찾을 수 없습니다.</h1>
