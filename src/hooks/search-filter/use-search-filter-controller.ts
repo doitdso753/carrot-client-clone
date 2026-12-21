@@ -8,13 +8,15 @@ import usePopup from '@/hooks/ui/use-popup.ts';
 import type { GeolocationState } from '@/types/geolocation.ts';
 import {
   SEARCH_FILTER_CONFIGS,
+  type CreateConfirmApplyPolicyOptions,
+  type CreateInstantApplyPolicyOptions,
   type InitialFilterCodeMap,
+  type SearchFilterApplyPolicy,
   type SearchFilterChangeHandlers,
   type SearchFilterSectionKey,
   type SearchFilterState,
   type SearchFilterVariant,
   type SearchFilterViewModel,
-  type SelectedFilterBySectionKey,
   type SelectedSearchFilterItem,
 } from '@/types/search-filter';
 
@@ -40,13 +42,7 @@ type UseSearchFilterControllerReturn = {
     onReset: () => void;
   };
   filterPopup: {
-    footer:
-      | {
-          hasSelectedFilter: boolean;
-          onApply: () => void;
-          onReset: () => void;
-        }
-      | undefined;
+    footer: SearchFilterApplyPolicy['footer'];
     isOpen: boolean;
     onClose: () => void;
     onToggle: () => void;
@@ -62,47 +58,6 @@ type UseSearchFilterControllerReturn = {
       onOpen: () => void;
     };
   };
-};
-
-// 선택 방식에 따른 필터 적용 규칙
-type SearchFilterApplyPolicy = {
-  bottomSheet: {
-    actions: SearchFilterChangeHandlers;
-    filterState: SearchFilterState;
-    selectedFilterBySectionKey: SelectedFilterBySectionKey;
-    onSectionApply: (key: SearchFilterSectionKey) => void;
-  };
-  footer:
-    | {
-        hasSelectedFilter: boolean;
-        onApply: () => void;
-        onReset: () => void;
-      }
-    | undefined;
-  onOpenPopup: () => void;
-  onSectionApply: (key: SearchFilterSectionKey) => void;
-};
-
-// 즉시 적용 규칙 생성에 필요한 값
-type CreateInstantApplyPolicyOptions = {
-  actions: SearchFilterChangeHandlers;
-  filterState: SearchFilterState;
-  selectedFilterBySectionKey: SelectedFilterBySectionKey;
-  onClosePopup: () => void;
-  onSectionApply: (key: SearchFilterSectionKey) => void;
-};
-
-// 확인 적용 규칙 생성에 필요한 값
-type CreateConfirmApplyPolicyOptions = {
-  actions: SearchFilterChangeHandlers;
-  filterState: SearchFilterState;
-  hasSelectedFilter: boolean;
-  selectedFilterBySectionKey: SelectedFilterBySectionKey;
-  onApply: () => void;
-  onOpenPopup: () => void;
-  onReset: () => void;
-  onSectionApply: (key: SearchFilterSectionKey) => void;
-  onAsideSectionApply: (key: SearchFilterSectionKey) => void;
 };
 
 // 별도 동작이 필요 없는 경우의 빈 기능
