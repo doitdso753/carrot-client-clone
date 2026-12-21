@@ -84,11 +84,12 @@ npm run preview
 | `src/components/ui/` | 	여러 페이지에서 재사용하는 공통 UI 컴포넌트          |
 | `src/layouts/` | 페이지를 감싸는 레이아웃과 헤더                   |
 | `src/routes/` | URL 경로와 페이지 컴포넌트를 연결하는 라우터          |
-| `src/hooks/` | 상태 관리와 사용자 동작 처리 커스텀 훅              |
+| `src/hooks/` | 상태 관리와 사용자 동작 처리를 위한 커스텀 훅 |
+| `src/filters/` | 공통 및 서비스별 목록 필터링 로직 |
 | `src/types/` | 데이터 타입, 필터 설정, 샘플 데이터               |
-| `src/provider/` | 	페이지 간 공유 상태 제공하는 Context와 Provider |
+| `src/provider/` | 페이지 간 공유 상태를 제공하는 Context와 Provider |
 | `src/reducers/` | 액션별 상태 변경 처리                        |
-| `src/lib/` | 공통 유틸리티와 외부 SDK 로딩                  |
+| `src/lib/` | 공통 유틸리티, 데이터 포맷팅, 외부 SDK 로딩 |
 | `src/assets/` | 아이콘, 이미지, 스타일 파일                    |
 
 ## 레이아웃 구조
