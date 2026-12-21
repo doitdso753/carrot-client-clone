@@ -1,5 +1,12 @@
 import type { ReactNode } from 'react';
 
+import type {
+  CAR_BRANDS,
+  CAR_TYPES,
+  CAR_FUEL_TYPES,
+  CAR_TRANSMISSIONS,
+} from './car-filter-constants.ts';
+
 export type CarListItemStatus = 'reserved' | 'sold';
 
 // 거래 유형별로 허용하는 판매 유형
@@ -42,6 +49,10 @@ export type CarSaleInfo = {
 };
 
 export type CarVehicleInfo = {
+  brand: (typeof CAR_BRANDS)[number]['code'];
+  carType: (typeof CAR_TYPES)[number]['code'];
+  fuelCode: (typeof CAR_FUEL_TYPES)[number]['code'];
+  transmissionCode: (typeof CAR_TRANSMISSIONS)[number]['code'];
   bodyType: string;
   registrationDate: string;
   displacement: string;
@@ -60,9 +71,10 @@ type CarListItemBase = {
   id: number;
   title: string;
   status?: CarListItemStatus;
-  priceText: string;
-  modelYearText: string;
-  mileageText: string;
+  // 판매가 또는 월 납입액을 원 단위로 저장
+  price: number;
+  modelYear: number;
+  mileageKm: number;
   location: string;
   address: string;
   createdAt: string;
@@ -89,4 +101,9 @@ type CarLeaseListItem = CarListItemBase &
     leaseInfo: CarLeaseInfo;
   };
 
-export type CarListItem = CarSaleListItem | CarLeaseListItem;
+export type CarList = CarSaleListItem | CarLeaseListItem;
+export type CarListItem = CarList & {
+  priceText: string;
+  modelYearText: string;
+  mileageText: string;
+};
