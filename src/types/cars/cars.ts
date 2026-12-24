@@ -37,11 +37,11 @@ export type CarDetailOption = {
 
 export type CarLeaseInfo = {
   remainingMonths: number;
-  totalMonthlyPayment: string;
-  acquisitionPayment: string;
-  maturityAmount: string;
-  earlyTerminationAmount: string;
-  totalAcquisitionCost: string;
+  totalMonthlyPayment: number;
+  acquisitionPayment: number;
+  maturityAmount: number;
+  earlyTerminationAmount: number;
+  totalAcquisitionCost: number;
 };
 
 export type CarSaleInfo = {

@@ -4,6 +4,7 @@ import CarDetailInfoValue from '@/components/cars/car-detail-info-value.tsx';
 import CustomSelect, {
   type CustomSelectOption,
 } from '@/components/ui/form/custom-select.tsx';
+import { formatCarAmount } from '@/lib/car-formatter.ts';
 import type { CarDetailInfoRow, CarLeaseInfo } from '@/types/cars';
 
 type CarDetailLeaseSectionProps = {
@@ -26,15 +27,14 @@ export default function CarDetailLeaseSection({
     amountType === 'afterMaturity'
       ? leaseInfo.maturityAmount
       : leaseInfo.earlyTerminationAmount;
-  let rows: CarDetailInfoRow[];
-  rows = [
+  const rows: CarDetailInfoRow[] = [
     {
       label: '남은 개월 수',
       value: `${leaseInfo.remainingMonths}개월`,
     },
     {
       label: '승계 후 총 월 납입금',
-      value: leaseInfo.totalMonthlyPayment,
+      value: formatCarAmount(leaseInfo.totalMonthlyPayment),
     },
     {
       label: '인수금',
@@ -43,7 +43,7 @@ export default function CarDetailLeaseSection({
           tooltip="판매자에게 지급해야 할 금액이에요."
           tooltipLabel="인수금 설명"
         >
-          {leaseInfo.acquisitionPayment}
+          {formatCarAmount(leaseInfo.acquisitionPayment)}
         </CarDetailInfoValue>
       ),
     },
@@ -62,7 +62,7 @@ export default function CarDetailLeaseSection({
           tooltip="렌트(리스)사에 지급해야 할 구매 비용(잔존가치 - 보증금)"
           tooltipLabel="리스 금액 설명"
         >
-          {selectedAmount}
+          {formatCarAmount(selectedAmount)}
         </CarDetailInfoValue>
       ),
     },
@@ -73,7 +73,7 @@ export default function CarDetailLeaseSection({
           tooltip="차량을 인수하고 만기 때까지 운행했을 때 발생하는 총비용이에요."
           tooltipLabel="총 인수 비용 설명"
         >
-          {leaseInfo.totalAcquisitionCost}
+          {formatCarAmount(leaseInfo.totalAcquisitionCost)}
         </CarDetailInfoValue>
       ),
     },

@@ -1,8 +1,13 @@
 import type { CarList, CarListItem, CarSaleType } from '@/types/cars';
 
+// 원 단위 금액을 만원 단위로 표시
+export function formatCarAmount(amount: number): string {
+  return `${(amount / 10000).toLocaleString('ko-KR')}만원`;
+}
+
 // 일반 매물은 판매가, 렌트와 리스는 월 납입액으로 표시
 export function formatCarPrice(price: number, saleType: CarSaleType): string {
-  const formattedPrice = `${(price / 10000).toLocaleString('ko-KR')}만원`;
+  const formattedPrice = formatCarAmount(price);
 
   switch (saleType) {
     case 'general':
