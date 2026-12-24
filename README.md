@@ -86,7 +86,8 @@ npm run preview
 | `src/routes/` | URL 경로와 페이지 컴포넌트를 연결하는 라우터          |
 | `src/hooks/` | 상태 관리와 사용자 동작 처리를 위한 커스텀 훅 |
 | `src/filters/` | 공통 및 서비스별 목록 필터링 로직 |
-| `src/types/` | 데이터 타입, 필터 설정, 샘플 데이터               |
+| `src/types/` | 데이터 타입, 필터 설정 및 서비스별 상수 |
+| `src/mocks/` | 서비스별 목록 및 상세 화면에 사용하는 목업 데이터 |
 | `src/provider/` | 페이지 간 공유 상태를 제공하는 Context와 Provider |
 | `src/reducers/` | 액션별 상태 변경 처리                        |
 | `src/lib/` | 공통 유틸리티, 데이터 포맷팅, 외부 SDK 로딩 |
