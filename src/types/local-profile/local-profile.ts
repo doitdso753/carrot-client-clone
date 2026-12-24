@@ -57,6 +57,7 @@ export type LocalProfileNews = {
   id: number;
   title: string;
   content: string;
+  createdAt: string;
   createdAtText: string;
   favoriteCount: number;
   commentCount: number;
@@ -68,6 +69,7 @@ export type LocalProfileNews = {
 
 export type LocalProfileReviewReply = {
   content: string;
+  createdAt: string;
   createdAtText: string;
 };
 
@@ -76,6 +78,7 @@ export type LocalProfileReview = {
   authorName: string;
   authorRegionText: string;
   certifiedCount: number;
+  createdAt: string;
   createdAtText: string;
   profileImageUrl: string;
   rating: number;
@@ -118,11 +121,11 @@ export type LocalProfileStoreInfo = {
 
 export type LocalProfileItem = {
   categoryCode: LocalProfileCategoryCode;
+  categoryText: string;
   hasInstantBooking?: boolean;
   hasInstantPayment?: boolean;
   id: number;
   name: string;
-  category: string;
   description: string;
   rating: number;
   reviewCount: number;

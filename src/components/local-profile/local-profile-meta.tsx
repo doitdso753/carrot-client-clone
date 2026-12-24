@@ -5,13 +5,13 @@ import type { LocalProfileItem } from '@/types/local-profile';
 
 type LocalProfileMetaProps = Pick<
   LocalProfileItem,
-  'category' | 'commentCount' | 'rating' | 'regionText' | 'reviewCount'
+  'categoryText' | 'commentCount' | 'rating' | 'regionText' | 'reviewCount'
 > & {
   variant: 'detail' | 'store-info';
 };
 
 export default function LocalProfileMeta({
-  category,
+  categoryText,
   commentCount,
   rating,
   regionText,
@@ -41,7 +41,7 @@ export default function LocalProfileMeta({
         <span className="local-profile-meta-item local-profile-meta-item--divider">
           {regionText}
         </span>
-        <span className="local-profile-meta-item">{category}</span>
+        <span className="local-profile-meta-item">{categoryText}</span>
       </div>
     </div>
   );

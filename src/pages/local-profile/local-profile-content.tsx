@@ -21,7 +21,7 @@ export default function LocalProfileContent({
     getRegionValues: (item) => [item.location, item.regionText],
     getSearchValues: (item) => [
       item.name,
-      item.category,
+      item.categoryText,
       item.description,
       item.location,
       item.regionText,

@@ -46,7 +46,7 @@ export default function LocalProfileBoardItem({
           <div className="local-profile-board-heading-content">
             <div className="local-profile-board-heading">
               <h2>{item.name}</h2>
-              <span>{item.category}</span>
+              <span>{item.categoryText}</span>
             </div>
             <p className="local-profile-board-meta metadata metadata-row">
               {item.coupon && (

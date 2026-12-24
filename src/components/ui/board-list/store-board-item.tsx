@@ -18,7 +18,7 @@ export default function StoreBoardItem({
           <div className="board-item-content">
             <div className="board-item-heading">
               <h2>{item.name}</h2>
-              <span>{item.category}</span>
+              <span>{item.categoryText}</span>
             </div>
             <p className="board-item-description">{item.description}</p>
             <div className="board-item-meta metadata metadata--small metadata-row">

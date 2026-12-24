@@ -7,7 +7,7 @@ import ImageSlider from '@/components/ui/image/image-slider.tsx';
 import HeaderWithSearch from '@/layouts/header-with-search/header-with-search.tsx';
 import RootLayout from '@/layouts/root-layout.tsx';
 import { formatThousandsBySuffix } from '@/lib/utils.ts';
-import { LOCAL_PROFILE_ITEMS } from '@/types/local-profile';
+import { LOCAL_PROFILE_ITEMS } from '@/mocks/local-profile';
 
 export default function LocalProfileNewsDetailPage(): ReactNode {
   const { itemId, newsId } = useParams();
@@ -40,7 +40,7 @@ export default function LocalProfileNewsDetailPage(): ReactNode {
                   <div>
                     <p>{item.name}</p>
                     <span>
-                      {item.regionText} · {item.category}
+                      {item.regionText} · {item.categoryText}
                     </span>
                   </div>
                 </div>
@@ -50,7 +50,7 @@ export default function LocalProfileNewsDetailPage(): ReactNode {
                 <div className="local-profile-news-detail-heading">
                   <h1>{news.title}</h1>
                   <p>
-                    {item.category} · {news.createdAtText}
+                    {item.categoryText} · {news.createdAtText}
                   </p>
                 </div>
 
