@@ -22,7 +22,7 @@ export default function GroupDetailPostSection({
     }
 
     return item.posts.filter(
-      (post) => post.category.categoryCode === selectedBoardMenuItem,
+      (post) => post.categoryCode === selectedBoardMenuItem,
     );
   }, [item.posts, selectedBoardMenuItem]);
   const hasFilteredPosts = filteredPosts.length > 0;
@@ -49,7 +49,7 @@ export default function GroupDetailPostSection({
             aria-selected={boardMenuItem.categoryCode === selectedBoardMenuItem}
             onClick={() => setSelectedBoardMenuItem(boardMenuItem.categoryCode)}
           >
-            {boardMenuItem.categoryName}
+            {boardMenuItem.categoryText}
           </button>
         ))}
       </div>
@@ -60,14 +60,14 @@ export default function GroupDetailPostSection({
               <li key={post.id}>
                 <Link
                   className="block cursor-pointer"
-                  to={`/group/${item.id}/board/${post.category.categoryCode}/${post.id}`}
+                  to={`/group/${item.id}/board/${post.categoryCode}/${post.id}`}
                 >
                   <CommunityBoardItem
                     item={post}
                     metadataItems={[
                       post.authorProfile.nickname,
                       getElapsedTimeText(post.createdAt),
-                      post.category.categoryName,
+                      post.categoryText,
                     ]}
                     variant="group"
                   />

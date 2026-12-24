@@ -3,7 +3,7 @@ import GroupList from '@/components/group/group-list.tsx';
 import SearchFilter from '@/components/ui/search-filter/search-filter.tsx';
 import ServiceListTitle from '@/components/ui/service-list-title.tsx';
 import useListFilter from '@/hooks/search-filter/use-list-filter.ts';
-import { GROUP_ITEMS } from '@/types/group';
+import { GROUP_ITEMS } from '@/mocks/group';
 import type { SearchFilterState } from '@/types/search-filter';
 
 export default function GroupContent(): ReactNode {
@@ -12,7 +12,7 @@ export default function GroupContent(): ReactNode {
     selectedCategoryCode === 'all'
       ? GROUP_ITEMS
       : GROUP_ITEMS.filter(
-          ({ category }) => category.categoryCode === selectedCategoryCode,
+          ({ categoryCode }) => categoryCode === selectedCategoryCode,
         );
   const {
     filteredItems: items,
@@ -23,7 +23,7 @@ export default function GroupContent(): ReactNode {
     getSearchValues: (item) => [
       item.title,
       item.description,
-      item.category.categoryName,
+      item.categoryText,
       item.location,
     ],
     items: categoryItems,

@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import GroupDetail from '@/components/group/group-detail.tsx';
 import HeaderWithSearch from '@/layouts/header-with-search/header-with-search.tsx';
 import RootLayout from '@/layouts/root-layout.tsx';
-import { GROUP_ITEMS } from '@/types/group';
+import { GROUP_ITEMS } from '@/mocks/group';
 
 export default function GroupDetailPage(): ReactNode {
   const { itemId } = useParams();

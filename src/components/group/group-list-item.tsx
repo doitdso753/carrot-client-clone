@@ -29,7 +29,7 @@ export default function GroupListItem({ item }: GroupListItemProps): ReactNode {
               {formatThousandsBySuffix(item.memberCount, '')}
             </span>
             <span aria-hidden="true">·</span>
-            <span>{item.category.categoryName}</span>
+            <span>{item.categoryText}</span>
           </div>
         </div>
       </Link>

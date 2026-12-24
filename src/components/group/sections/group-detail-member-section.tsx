@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { CrownIcon } from '@/assets/icons';
+import defaultProfileImage from '@/assets/images/default-profile.png';
+import GroupDetailSection from '@/components/group/group-detail-section.tsx';
 import { formatThousandsBySuffix } from '@/lib/utils.ts';
 import type { GroupItem, GroupMember, GroupMemberRole } from '@/types/group';
-import GroupDetailSection from '../group-detail-section.tsx';
 
 type GroupDetailMemberSectionProps = {
   item: GroupItem;
@@ -28,10 +29,10 @@ function GroupMemberItem({ member }: GroupMemberItemProps): ReactNode {
 
   return (
     <li className="group-detail-member-item">
-      <img src={member.profileImageUrl} alt="" />
+      <img src={member.profileImageUrl ?? defaultProfileImage} alt="" />
       <div className="group-detail-member-text">
         <div className="group-detail-member-name-row">
-          <span>{member.name}</span>
+          <span>{member.nickname}</span>
           {roleIconColor && (
             <CrownIcon aria-label={roleIconLabel} color={roleIconColor} />
           )}

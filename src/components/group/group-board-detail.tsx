@@ -6,7 +6,8 @@ import {
   GroupBoardPostSection,
 } from '@/components/group/sections';
 import DetailBreadcrumb from '@/components/ui/navigation/detail-breadcrumb.tsx';
-import { GROUP_POST_COMMENTS, type GroupItem } from '@/types/group';
+import { GROUP_POST_COMMENT_ITEMS } from '@/mocks/group';
+import type { GroupItem } from '@/types/group';
 
 type GroupBoardDetailProps = {
   item: GroupItem;
@@ -24,7 +25,7 @@ export default function GroupBoardDetail({
 
   // 댓글 조회
   const comments =
-    GROUP_POST_COMMENTS.find(({ postId: commentPostId }) => {
+    GROUP_POST_COMMENT_ITEMS.find(({ postId: commentPostId }) => {
       return commentPostId === post?.id;
     })?.comments ?? [];
 
@@ -41,8 +42,8 @@ export default function GroupBoardDetail({
           { label: '모임', to: '/group' },
           { label: item.title, to: `/group/${item.id}` },
           {
-            label: post.category.categoryName,
-            to: `/group/${item.id}/board/${post.category.categoryCode}`,
+            label: post.categoryText,
+            to: `/group/${item.id}/board/${post.categoryCode}`,
           },
           { label: post.title },
         ]}
@@ -51,7 +52,7 @@ export default function GroupBoardDetail({
       <div className="group-board-detail-layout">
         <GroupDetailSidebar
           item={item}
-          selectedBoardCategoryCode={post.category.categoryCode}
+          selectedBoardCategoryCode={post.categoryCode}
           selectedCommonMenuCode={null}
         />
 

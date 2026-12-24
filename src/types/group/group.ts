@@ -1,13 +1,10 @@
 import type { CommunityComment, CommunityItem } from '@/types/community';
+import type { UserProfile } from '@/types/user-profile.ts';
 
 export type GroupMemberRole = 'SUPER_HOST' | 'MANAGER' | 'MEMBER';
 
-export type GroupMember = {
-  id: number;
+export type GroupMember = UserProfile & {
   introduction?: string;
-  location: string;
-  name: string;
-  profileImageUrl: string;
   role: GroupMemberRole;
 };
 
@@ -45,8 +42,7 @@ export type GroupPostContentItem =
       type: 'challenge';
     };
 
-export type GroupPost = Omit<CommunityItem, 'category' | 'tags'> & {
-  category: GroupCategoryItem;
+export type GroupPost = Omit<CommunityItem, 'tags'> & {
   contentItems?: readonly GroupPostContentItem[];
   isPublic: boolean;
 };
@@ -60,14 +56,15 @@ export type GroupPostComment = {
 
 export type GroupCategoryItem = {
   categoryCode: string;
-  categoryName: string;
+  categoryText: string;
   id: number;
 };
 
 export type GroupItem = {
   albumImageUrls: string[];
   boardMenuItems: readonly GroupCategoryItem[];
-  category: GroupCategoryItem;
+  categoryCode: string;
+  categoryText: string;
   description: string;
   id: number;
   imageUrl: string;

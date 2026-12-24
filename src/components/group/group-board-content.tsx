@@ -34,9 +34,7 @@ export default function GroupBoardContent({
   const filteredPosts =
     selectedCategoryCode === 'all'
       ? item.posts
-      : item.posts.filter(
-          (post) => post.category.categoryCode === selectedCategoryCode,
-        );
+      : item.posts.filter((post) => post.categoryCode === selectedCategoryCode);
 
   // 노출 게시글
   const visiblePosts = filteredPosts.slice(0, visiblePostCount);
@@ -65,7 +63,7 @@ export default function GroupBoardContent({
           { label: '홈', to: '/' },
           { label: '모임', to: '/group' },
           { label: item.title, to: `/group/${item.id}` },
-          { label: selectedBoardMenuItem?.categoryName ?? '게시판' },
+          { label: selectedBoardMenuItem?.categoryText ?? '게시판' },
         ]}
       />
 
@@ -98,13 +96,13 @@ export default function GroupBoardContent({
                   boardMenuItem.categoryCode === selectedCategoryCode
                 }
               >
-                {boardMenuItem.categoryName}
+                {boardMenuItem.categoryText}
               </Link>
             ))}
           </div>
 
           <h1 className="group-board-content-heading">
-            {selectedBoardMenuItem?.categoryName ?? '게시판'}
+            {selectedBoardMenuItem?.categoryText ?? '게시판'}
           </h1>
 
           {visiblePosts.length > 0 ? (
@@ -113,14 +111,14 @@ export default function GroupBoardContent({
                 {visiblePosts.map((post) => (
                   <li key={post.id}>
                     <Link
-                      to={`/group/${item.id}/board/${post.category.categoryCode}/${post.id}`}
+                      to={`/group/${item.id}/board/${post.categoryCode}/${post.id}`}
                     >
                       <CommunityBoardItem
                         item={post}
                         metadataItems={[
                           post.authorProfile.nickname,
                           getElapsedTimeText(post.createdAt),
-                          post.category.categoryName,
+                          post.categoryText,
                         ]}
                         variant="group"
                       />

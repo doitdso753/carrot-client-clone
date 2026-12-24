@@ -97,7 +97,7 @@ export default function GroupDetailSidebar({
             <LocationIcon />
             <span>{item.location}</span>
           </li>
-          <li className="car-detail-option">{item.category.categoryName}</li>
+          <li className="car-detail-option">{item.categoryText}</li>
           <li className="car-detail-option">동네 모임</li>
         </ul>
         <OpenAppCtaButton />
@@ -126,7 +126,7 @@ export default function GroupDetailSidebar({
       <nav className="group-detail-board-menu" aria-label="모임 게시판 메뉴">
         <h2>게시판</h2>
         <ul>
-          {item.boardMenuItems.map(({ categoryCode, categoryName, id }) => (
+          {item.boardMenuItems.map(({ categoryCode, categoryText, id }) => (
             <li key={id}>
               <Link
                 className={
@@ -137,7 +137,7 @@ export default function GroupDetailSidebar({
                 to={`/group/${item.id}/board/${categoryCode}`}
               >
                 <PostIcon />
-                <span>{categoryName}</span>
+                <span>{categoryText}</span>
               </Link>
             </li>
           ))}
