@@ -4,11 +4,11 @@ import CarDetail from '@/components/cars/car-detail';
 import HeaderWithSearch from '@/layouts/header-with-search/header-with-search';
 import RootLayout from '@/layouts/root-layout';
 import { formatCarListItem } from '@/lib/car-formatter.ts';
-import { CAR_LIST } from '@/types/cars';
+import { CAR_ITEMS } from '@/mocks/cars';
 
 export default function CarsDetailPage(): ReactNode {
   const { itemId } = useParams();
-  const item = CAR_LIST.find(({ id }) => id === Number(itemId));
+  const item = CAR_ITEMS.find(({ id }) => id === Number(itemId));
 
   return (
     <RootLayout>

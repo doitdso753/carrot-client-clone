@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import CarDetailInfoTable from '@/components/cars/car-detail-info-table.tsx';
 import CarDetailInfoValue from '@/components/cars/car-detail-info-value.tsx';
+import { formatThousandsBySuffix } from '@/lib/utils.ts';
 import type { CarDetailInfoRow, CarSaleInfo } from '@/types/cars';
 
 type CarDetailSaleSectionProps = {
@@ -11,7 +12,10 @@ export default function CarDetailSaleSection({
   saleInfo,
 }: CarDetailSaleSectionProps): ReactNode {
   const rows: CarDetailInfoRow[] = [
-    { label: '이전 등록 비용', value: saleInfo.registrationCost },
+    {
+      label: '이전 등록 비용',
+      value: `${formatThousandsBySuffix(saleInfo.registrationCost, '원')}원`,
+    },
     {
       label: '직거래로 아끼는 비용',
       value: (
@@ -20,7 +24,7 @@ export default function CarDetailSaleSection({
           tooltipLabel="직거래 절감 비용 설명"
         >
           <strong className="car-detail-saving">
-            {saleInfo.directTradeSavings}
+            약 {formatThousandsBySuffix(saleInfo.directTradeSavings, '원')}원
           </strong>
         </CarDetailInfoValue>
       ),

@@ -6,7 +6,7 @@ import { matchesCar } from '@/filters';
 import { INITIAL_SEARCH_FILTER_STATE } from '@/types/search-filter';
 import useListFilter from '@/hooks/search-filter/use-list-filter.ts';
 import { formatCarListItem } from '@/lib/car-formatter.ts';
-import { CAR_LIST } from '@/types/cars';
+import { CAR_ITEMS } from '@/mocks/cars';
 
 export default function CarsContent(): ReactNode {
   const [filterState, handleFilterStateChange] = useState(
@@ -21,7 +21,7 @@ export default function CarsContent(): ReactNode {
       item.address,
     ],
     matchesFilter: (item) => matchesCar(item, filterState),
-    items: CAR_LIST,
+    items: CAR_ITEMS,
   });
 
   return (

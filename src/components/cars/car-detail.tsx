@@ -13,7 +13,6 @@ import DetailBreadcrumb from '@/components/ui/navigation/detail-breadcrumb.tsx';
 import ImageSlider from '@/components/ui/image/image-slider.tsx';
 import UserProfile from '@/components/ui/user-profile/user-profile.tsx';
 import { getElapsedTimeText } from '@/lib/date-utils';
-import { CAR_SELLER } from '@/types/cars';
 import type { CarListItem } from '@/types/cars';
 
 type CarDetailProps = {
@@ -41,7 +40,7 @@ export default function CarDetail({ item }: CarDetailProps): ReactNode {
             title={item.title}
             isShowImageGallery
           />
-          <UserProfile user={CAR_SELLER} />
+          <UserProfile user={item.seller} />
         </section>
 
         <div className="car-detail-content">

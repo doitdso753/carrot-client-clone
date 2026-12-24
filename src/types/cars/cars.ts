@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { UserProfile } from '@/types/user-profile.ts';
 
 import type {
   CAR_BRANDS,
@@ -44,8 +45,8 @@ export type CarLeaseInfo = {
 };
 
 export type CarSaleInfo = {
-  registrationCost: string;
-  directTradeSavings: string;
+  registrationCost: number;
+  directTradeSavings: number;
 };
 
 export type CarVehicleInfo = {
@@ -70,6 +71,7 @@ export type CarInsuranceInfo = {
 type CarListItemBase = {
   id: number;
   title: string;
+  seller: UserProfile;
   status?: CarListItemStatus;
   // 판매가 또는 월 납입액을 원 단위로 저장
   price: number;
