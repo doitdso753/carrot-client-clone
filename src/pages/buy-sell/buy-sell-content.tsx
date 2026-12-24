@@ -5,7 +5,7 @@ import ServiceListTitle from '@/components/ui/service-list-title.tsx';
 import { matchesBuySell } from '@/filters';
 import { INITIAL_SEARCH_FILTER_STATE } from '@/types/search-filter';
 import useListFilter from '@/hooks/search-filter/use-list-filter.ts';
-import { BUY_SELL_ITEMS } from '@/types/buy-sell';
+import { BUY_SELL_ITEMS } from '@/mocks/buy-sell';
 
 export default function BuySellContent(): ReactNode {
   const [filterState, handleFilterStateChange] = useState(

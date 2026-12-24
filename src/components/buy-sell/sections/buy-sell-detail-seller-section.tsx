@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { UserProfile as UserProfileType } from '@/types/user-profile.ts';
 import BuySellRelatedSection from '@/components/buy-sell/buy-sell-related-section';
-import { BUY_SELL_ITEMS } from '@/types/buy-sell';
+import { BUY_SELL_ITEMS } from '@/mocks/buy-sell';
 
 type BuySellDetailSellerSectionProps = { seller: UserProfileType };
 
@@ -9,9 +9,7 @@ export default function BuySellDetailSellerSection({
   seller,
 }: BuySellDetailSellerSectionProps): ReactNode {
   const sellerItems = BUY_SELL_ITEMS.filter(
-    (candidate) =>
-      candidate.seller?.nickname === seller.nickname &&
-      candidate.seller?.location === seller.location,
+    (candidate) => candidate.seller.id === seller.id,
   );
   return (
     <BuySellRelatedSection

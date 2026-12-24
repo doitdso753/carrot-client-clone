@@ -16,7 +16,7 @@ export type BuySellItem = {
   categoryText?: string;
   description?: string;
   imageUrls?: string[];
-  seller?: UserProfile;
+  seller: UserProfile;
   stats?: {
     chatCount: number;
     favoriteCount: number;

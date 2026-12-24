@@ -1,33 +1,29 @@
 import type { ReactNode } from 'react';
 import type { BuySellItem } from '@/types/buy-sell';
-import type { UserProfile as UserProfileType } from '@/types/user-profile.ts';
 import BuySellRelatedSection from '@/components/buy-sell/buy-sell-related-section';
-import { BUY_SELL_ITEMS, BUY_SELL_ITEM_STATUS } from '@/types/buy-sell';
+import { BUY_SELL_ITEMS } from '@/mocks/buy-sell';
+import { BUY_SELL_ITEM_STATUS } from '@/types/buy-sell';
 
 type BuySellDetailPopularSectionProps = {
   item: BuySellItem;
-  seller: UserProfileType;
 };
 
 export default function BuySellDetailPopularSection({
   item,
-  seller,
 }: BuySellDetailPopularSectionProps): ReactNode {
-  // 거래완료 상품은 제외하고, 판매자 정보가 없으면 상품의 동네명으로 지역을 비교합니다.
+  // 같은 지역에서 거래가 완료되지 않은 다른 상품만 표시
   const nearbyItems = BUY_SELL_ITEMS.filter(
     (candidate) =>
       candidate.id !== item.id &&
       candidate.status !== BUY_SELL_ITEM_STATUS.SOLD &&
-      (candidate.seller
-        ? candidate.seller.location === seller.location
-        : candidate.location === item.location),
+      candidate.seller.location === item.seller.location,
   ).sort(
     (first, second) =>
       (second.stats?.favoriteCount ?? 0) - (first.stats?.favoriteCount ?? 0),
   );
   return (
     <BuySellRelatedSection
-      title={`${item.seller?.location ?? item.location} 근처 인기 중고거래`}
+      title={`${item.seller.location} 근처 인기 중고거래`}
       items={nearbyItems}
       hasStatusBadge
       moreHref={`/buy-sell?search=${encodeURIComponent(item.location)}`}
