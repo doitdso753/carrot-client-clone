@@ -5,7 +5,8 @@ export type CommunityItem = {
   id: number;
   title: string;
   content?: string;
-  category: string;
+  categoryCode: string;
+  categoryText: string;
   location: string;
   tags: string;
   createdAt: string;
@@ -15,7 +16,9 @@ export type CommunityItem = {
   imageUrl?: string;
 };
 
-export type CommunityDetailData = CommunityItem;
+export type CommunityDetailData = CommunityItem & {
+  comments: readonly CommunityComment[];
+};
 
 export type CommunityComment = {
   content: string;

@@ -4,11 +4,8 @@ import CommunityList from '@/components/community/community-list.tsx';
 import SearchFilter from '@/components/ui/search-filter/search-filter.tsx';
 import ServiceListTitle from '@/components/ui/service-list-title.tsx';
 import useListFilter from '@/hooks/search-filter/use-list-filter.ts';
-import {
-  COMMUNITY_CATEGORIES,
-  COMMUNITY_ITEMS,
-  POPULAR_COMMUNITY_ITEMS,
-} from '@/types/community';
+import { COMMUNITY_ITEMS, POPULAR_COMMUNITY_ITEMS } from '@/mocks/community';
+import { COMMUNITY_CATEGORIES } from '@/types/community';
 import type { SearchFilterState } from '@/types/search-filter';
 
 export default function CommunityContent(): ReactNode {
@@ -29,7 +26,7 @@ export default function CommunityContent(): ReactNode {
     }
 
     return COMMUNITY_ITEMS.filter(
-      ({ category }) => category === selectedCategory.label,
+      ({ categoryCode }) => categoryCode === selectedCategory.code,
     );
   })();
   const {
@@ -41,7 +38,7 @@ export default function CommunityContent(): ReactNode {
     getSearchValues: (item) => [
       item.title,
       item.content,
-      item.category,
+      item.categoryText,
       item.tags,
       item.location,
     ],

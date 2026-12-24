@@ -3,10 +3,7 @@ import { useParams } from 'react-router';
 import CommunityDetail from '@/components/community/community-detail.tsx';
 import HeaderWithSearch from '@/layouts/header-with-search/header-with-search.tsx';
 import RootLayout from '@/layouts/root-layout.tsx';
-import {
-  COMMUNITY_ITEMS,
-  POPULAR_COMMUNITY_ITEMS,
-} from '@/types/community';
+import { COMMUNITY_ITEMS, POPULAR_COMMUNITY_ITEMS } from '@/mocks/community';
 import type { CommunityDetailData } from '@/types/community';
 
 export default function CommunityDetailPage(): ReactNode {

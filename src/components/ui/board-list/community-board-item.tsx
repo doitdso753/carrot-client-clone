@@ -9,13 +9,7 @@ import type { CommunityItem } from '@/types/community';
 
 type CommunityBoardItemVariant = 'default' | 'dashboard' | 'group';
 
-type CommunityBoardItemCategory = {
-  categoryName: string;
-};
-
-type CommunityBoardItemData = Omit<CommunityItem, 'category' | 'tags'> & {
-  category?: string | CommunityBoardItemCategory;
-  categoryName?: string;
+type CommunityBoardItemData = Omit<CommunityItem, 'tags'> & {
   isPublic?: boolean;
 };
 
@@ -33,21 +27,6 @@ type CommunityBoardItemCountProps = {
 
 const PRIVATE_COMMUNITY_BOARD_TITLE = '모임에만 공개된 게시물이에요.';
 
-function getBoardCategoryName(
-  category?: string | CommunityBoardItemCategory,
-  categoryName?: string,
-): string {
-  if (categoryName) {
-    return categoryName;
-  }
-
-  if (typeof category === 'string') {
-    return category;
-  }
-
-  return category?.categoryName ?? '';
-}
-
 function CommunityBoardItemCount({
   count,
   icon,
@@ -64,8 +43,7 @@ function CommunityBoardItemCount({
 
 export default function CommunityBoardItem({
   item: {
-    category,
-    categoryName,
+    categoryText,
     commentCount,
     content,
     createdAt,
@@ -78,9 +56,8 @@ export default function CommunityBoardItem({
   metadataItems,
   variant,
 }: CommunityBoardItemProps): ReactNode {
-  const boardCategoryName = getBoardCategoryName(category, categoryName);
   const boardMetadataItems = metadataItems ?? [
-    boardCategoryName,
+    categoryText,
     location,
     getElapsedTimeText(createdAt),
   ];

@@ -8,12 +8,10 @@ import { parseTags } from '@/lib/utils.ts';
 import type { CommunityDetailData } from '@/types/community';
 
 type CommunityPostSectionProps = {
-  categoryCode?: string;
   item: CommunityDetailData;
 };
 
 export default function CommunityPostSection({
-  categoryCode,
   item,
 }: CommunityPostSectionProps): ReactNode {
   const tags = parseTags(item.tags);
@@ -22,9 +20,9 @@ export default function CommunityPostSection({
     <section className="community-post">
       <Link
         className="community-post-category-badge"
-        to={categoryCode ? `/community?category=${categoryCode}` : '/community'}
+        to={`/community?category=${item.categoryCode}`}
       >
-        {item.category}
+        {item.categoryText}
       </Link>
       <UserProfileSummary
         metadata={[
